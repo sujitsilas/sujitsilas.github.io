@@ -487,9 +487,9 @@
         margin-bottom: 20px;
       }
 
-      .panel i { color: var(--icon); }
+      .panel i { color: var(--icon); flex: 0 0 1em; text-align: center; }
 
-      .panel .accent-link { color: var(--accent); text-decoration: none; }
+      .panel .accent-link { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
       .panel .accent-link:hover { text-decoration: underline; }
 
       /* Collapsible news */
@@ -747,12 +747,12 @@
 		    </div>
 		  </div>
 		
-		  <!-- Reading -->
+		  <!-- Running. The Pages build fills in this year’s total. -->
 		  <div style="display: flex; align-items: center; margin-bottom: 15px;">
-		    <i class="fa-solid fa-book" style="margin-right: 10px;"></i>
+		    <i class="fa-solid fa-person-running" aria-hidden="true" style="margin-right: 10px;"></i>
 		    <div>
-		      <h3 style="margin: 0; font-weight: bold;">Reading</h3>
-		      <p style="margin: 0;">Outlive by Peter Attia, MD</p>
+		      <h3 style="margin: 0; font-weight: bold;">Running</h3>
+		      <p style="margin: 0;" id="running-mileage">I track my miles with Garmin.</p>
 		    </div>
 		  </div>
 		

@@ -2,9 +2,11 @@ name: Deploy static website to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 23 * * *"
+      timezone: America/Los_Angeles
 
 permissions:
   contents: read
@@ -12,33 +14,57 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check mileage calculations
+        run: python3 -B -m unittest discover -s .github/scripts
+
+      - name: Prepare public files
+        run: |
+          mkdir -p _site/assets/images
+          cp index.html robots.txt sitemap.xml _site/
+          cp assets/*.pdf _site/assets/
+          cp assets/images/*.jpg assets/images/*.png _site/assets/images/
+
+      - name: Render year-to-date running mileage
+        env:
+          GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
+        run: python3 -I .github/scripts/running.py
+
+      - name: Skip scheduled uploads when the live page is unchanged
+        id: check
+        if: github.event_name == 'schedule'
+        run: |
+          if curl -fsS --max-time 15 https://sujitsilas.github.io/ | cmp -s - _site/index.html; then
+            echo "unchanged=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Setup Pages
-        uses: actions/configure-pages@v3
+        if: steps.check.outputs.unchanged != 'true'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
-      - name: Prepare site content
-        run: |
-          mkdir -p _site
-          rsync -av --exclude='_site' ./ _site/
-          ls -la _site
-
-      - name: Upload GitHub Pages Artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload GitHub Pages artifact
+        if: steps.check.outputs.unchanged != 'true'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: '_site'
+          path: _site
 
       - name: Deploy to GitHub Pages
+        if: steps.check.outputs.unchanged != 'true'
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
