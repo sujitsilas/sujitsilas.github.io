@@ -31,14 +31,16 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check mileage calculations
+      - name: Check profile, crawl settings and mileage calculations
         run: python3 -B -m unittest discover -s .github/scripts
 
       - name: Prepare public files
         run: |
           mkdir -p _site/assets/images
-          cp index.html robots.txt sitemap.xml _site/
-          cp assets/*.pdf _site/assets/
+          cp index.html robots.txt sitemap.xml llms.txt _site/
+          # Keep both CV links current without publishing older PDFs from the repository.
+          cp assets/Sujit_Complete_CV.pdf _site/assets/
+          cp assets/Sujit_Complete_CV.pdf _site/assets/ArmstrongSuthahar_SujitSilas_CV.pdf
           cp assets/images/*.jpg assets/images/*.png _site/assets/images/
 
       - name: Render year-to-date running mileage

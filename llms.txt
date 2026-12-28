@@ -1,0 +1,24 @@
+# Sujit Silas Armstrong
+
+> Sujit Silas Armstrong is a computational biologist and PhD candidate in Bioengineering at UCLA. He combines single-cell and spatial transcriptomics with tissue imaging to study how macrophages interact with neighboring cells during inflammation and tissue repair.
+
+## Profile
+
+- [Research profile](https://sujitsilas.github.io/)
+- [Curriculum vitae (PDF)](https://sujitsilas.github.io/assets/Sujit_Complete_CV.pdf)
+- [ORCID](https://orcid.org/0000-0002-2538-4691)
+- [Google Scholar](https://scholar.google.com/citations?user=Kzco-lsAAAAJ&hl=en)
+
+## Selected research
+
+- [Olfr2-positive macrophages originate from monocytes, proliferate in situ and present a pro-inflammatory foamy-like phenotype](https://doi.org/10.1093/cvr/cvae153) — Cardiovascular Research, 2024
+- [Identification of apolipoprotein B–reactive CDR3 motifs allows tracking of atherosclerosis-related memory CD4+ T cells in multiple donors](https://doi.org/10.3389/fimmu.2024.1302031) — Frontiers in Immunology, 2024
+- [Combining Ultrasound Imaging and Molecular Testing in a Multimodal Deep Learning Model for Risk Stratification of Indeterminate Thyroid Nodules](https://doi.org/10.1089/thy.2024.0584) — Thyroid, 2025
+- [Integrative Analysis of Epigenetic, Transcriptomic, and Metabolomic Responses to Arsenic Exposure Using Coupled Matrix Factorization](https://arxiv.org/abs/2510.19294) — arXiv preprint, 2025
+- [Identification of human exTreg cells as CD16+CD56+ cytotoxic CD4+ T cells](https://doi.org/10.1038/s41590-023-01589-9) — Nature Immunology, 2023
+- [Combined protein and transcript single-cell RNA sequencing in human peripheral blood mononuclear cells](https://doi.org/10.1186/s12915-022-01382-4) — BMC Biology, 2022
+
+## More information
+
+- [News and teaching](https://sujitsilas.github.io/#news)
+- [Other interests](https://sujitsilas.github.io/#interests)

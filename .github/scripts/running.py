@@ -5,7 +5,7 @@ import json
 import math
 import os
 import time
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
@@ -46,14 +46,14 @@ def request(method, path, authorization):
     raise SystemExit("Garmin is unavailable. Leaving the previous deployment in place.")
 
 
-def total_miles(today, fetch_page):
-    first = today.replace(month=1, day=1)
+def run_distances(first, last, fetch_page):
+    """Return meters by activity ID for an inclusive interval of local run dates."""
     distances = {}
     offset = 0
     for _ in range(100):
         page = fetch_page({
             "activityType": "running", "startDate": first.isoformat(),
-            "endDate": today.isoformat(), "start": offset, "limit": PAGE_SIZE,
+            "endDate": last.isoformat(), "start": offset, "limit": PAGE_SIZE,
         })
         if not isinstance(page, list):
             raise ValueError("Expected an activity list")
@@ -63,7 +63,7 @@ def total_miles(today, fetch_page):
             kind = activity["activityType"]
             if kind["typeKey"] != "running" and kind.get("parentTypeId") != 1:
                 continue
-            if not first <= date.fromisoformat(activity["startTimeLocal"][:10]) <= today:
+            if not first <= date.fromisoformat(activity["startTimeLocal"][:10]) <= last:
                 continue
             meters = activity["distance"]
             if type(meters) not in (int, float) or not math.isfinite(meters) or meters < 0:
@@ -71,6 +71,8 @@ def total_miles(today, fetch_page):
             activity_id = activity["activityId"]
             if type(activity_id) is not int:
                 raise ValueError("Invalid activity identifier")
+            if activity_id in distances and distances[activity_id] != meters:
+                raise ValueError("Conflicting distances for one run")
             distances[activity_id] = meters
 
         if len(page) < PAGE_SIZE:
@@ -80,6 +82,20 @@ def total_miles(today, fetch_page):
         offset += len(page)
     else:
         raise ValueError("Incomplete activity list")
+    return distances
+
+
+def total_miles(today, fetch_page, *, verify=False):
+    first = today.replace(month=1, day=1)
+    distances = run_distances(first, today, fetch_page)
+    if verify and first < today:
+        # Re-query in smaller windows on releases to catch truncated pages.
+        # Records stay in memory and never enter the site or workflow logs.
+        middle = first + (today - first) // 2
+        early = run_distances(first, middle, fetch_page)
+        late = run_distances(middle + timedelta(days=1), today, fetch_page)
+        if early.keys() & late.keys() or (early | late) != distances:
+            raise SystemExit("Garmin run lists disagree. Leaving the existing site in place.")
     return math.fsum(distances.values()) / METERS_PER_MILE
 
 
@@ -104,7 +120,11 @@ def main():
         return json.loads(data)
 
     today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
-    miles = total_miles(today, fetch_page)
+    # Keep the scheduled daily sync to one paginated pass.
+    verify = os.environ.get("GITHUB_EVENT_NAME") in {"push", "workflow_dispatch"}
+    miles = total_miles(today, fetch_page, verify=verify)
+    if verify and today != date(today.year, 1, 1):
+        print("Verified year-to-date run IDs and distances against two separate date ranges.")
     output = Path("_site/index.html")
     output.write_text(render(output.read_text(encoding="utf-8"), today.year, miles), encoding="utf-8")
 
