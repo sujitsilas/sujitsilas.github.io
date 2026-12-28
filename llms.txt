@@ -18,6 +18,11 @@
 - [Identification of human exTreg cells as CD16+CD56+ cytotoxic CD4+ T cells](https://doi.org/10.1038/s41590-023-01589-9) — Nature Immunology, 2023
 - [Combined protein and transcript single-cell RNA sequencing in human peripheral blood mononuclear cells](https://doi.org/10.1186/s12915-022-01382-4) — BMC Biology, 2022
 
+## Software
+
+- [BioTool MCP](https://github.com/sujitsilas/biotool-mcp) — local server that connects language models to tools for single-cell analysis, figures and PubMed searches
+- [tcrDiff](https://github.com/sujitsilas/tcrDiff) — R package that tests for enriched T-cell receptor motifs in GLIPH2 output
+
 ## More information
 
 - [News and teaching](https://sujitsilas.github.io/#news)

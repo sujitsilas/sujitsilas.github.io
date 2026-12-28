@@ -493,6 +493,9 @@
       @media (min-width: 666px) {
         .show-figure { display:none; }
       }
+      @media (max-width:429px) {
+        .jump a[href="#software"] { display: none; }
+      }
       @media (max-width:379px) {
         .jump a[href="#interests"] { display: none; }
       }
@@ -513,6 +516,7 @@
         <h1 id="person">Sujit Silas Armstrong</h1>
         <nav class="jump" aria-label="On this page">
           <a href="#publications">Research</a>
+          <a href="#software">Software</a>
           <a href="#news">News</a>
           <a href="#interests">Interests</a>
           <button id="theme" class="icon" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
@@ -527,7 +531,7 @@
           <p id="research-interests">I combine single-cell and spatial transcriptomics with tissue imaging to distinguish shifts in the balance of resident and recruited macrophages from changes in state within each population.</p>
           <p>In burn and excisional wounds, I examine how these states relate to epithelial repair. I also map how macrophages and fibroblasts organize around dermal fillers as the surrounding tissue remodels.</p>
           <p>At the <a href="https://www.lji.org/">La Jolla Institute for Immunology</a>, I studied the immune response in atherosclerosis with <a href="https://www.augusta.edu/centers/immcg/klaus-ley.php">Dr. Klaus Ley</a>. We traced a <a href="https://pubmed.ncbi.nlm.nih.gov/39229899/">subset of inflammatory macrophages in mouse arterial plaques</a> to circulating monocytes and identified <a href="https://www.frontiersin.org/journals/immunology/articles/10.3389/fimmu.2024.1302031/full">receptor motifs</a> for tracking apolipoprotein B–reactive T cells across donors.</p>
-          <p>With <a href="https://www.theallardlabatucla.org/">Dr. Patrick Allard</a> at UCLA, I used <a href="https://arxiv.org/abs/2510.19294">coupled matrix factorization</a> to study how arsenic exposure affects gene regulation and metabolism.</p>
+          <p>With <a href="https://www.theallardlabatucla.org/">Dr. Patrick Allard</a> at UCLA, I used <a href="https://arxiv.org/abs/2510.19294">coupled matrix factorization</a> to study how arsenic exposure affects gene regulation and metabolism. As an intern at <a href="https://grail.com/">GRAIL</a>, I refined feature selection for the Galleri multi-cancer detection assay and built a toolkit for genome annotation.</p>
         </div>
         <img class="portrait" src="assets/images/me.jpg" width="1536" height="1375" alt="Sujit Silas Armstrong" fetchpriority="high">
       </div>
@@ -550,7 +554,7 @@
 
         <article class="paper" id="olfr2-macrophages">
           <a class="thumb" href="assets/images/olfr2.png" aria-label="Enlarge figure. Single-cell analysis of Olfr2-positive macrophages in atherosclerosis">
-            <img src="assets/images/olfr2.png" loading="lazy" decoding="async" alt="Single-cell analysis of Olfr2-positive macrophages in atherosclerosis">
+            <img src="assets/images/olfr2-thumb.png" loading="lazy" decoding="async" alt="Single-cell analysis of Olfr2-positive macrophages in atherosclerosis">
           </a>
           <div>
             <h3><a href="https://pubmed.ncbi.nlm.nih.gov/39229899/">Olfr2-positive macrophages originate from monocytes, proliferate in situ and present a pro-inflammatory foamy-like phenotype</a></h3>
@@ -566,7 +570,7 @@
 
         <article class="paper" id="apob-t-cells">
           <a class="thumb" href="assets/images/TCR.png" aria-label="Enlarge figure. Apolipoprotein B-reactive CDR3 motif analysis of memory CD4+ T cells">
-            <img src="assets/images/TCR.png" loading="lazy" decoding="async" alt="Apolipoprotein B-reactive CDR3 motif analysis of memory CD4+ T cells">
+            <img src="assets/images/TCR-thumb.png" loading="lazy" decoding="async" alt="Apolipoprotein B-reactive CDR3 motif analysis of memory CD4+ T cells">
           </a>
           <div>
             <h3><a href="https://pubmed.ncbi.nlm.nih.gov/38571941/">Identification of apolipoprotein B–reactive CDR3 motifs allows tracking of atherosclerosis-related memory CD4+ T cells in multiple donors</a></h3>
@@ -582,7 +586,7 @@
 
         <article class="paper" id="thyroid-nodules">
           <a class="thumb" href="assets/images/thyroidDL.png" aria-label="Enlarge figure. Multimodal deep learning model for indeterminate thyroid nodules">
-            <img src="assets/images/thyroidDL.png" loading="lazy" decoding="async" alt="Multimodal deep learning model for indeterminate thyroid nodules">
+            <img src="assets/images/thyroidDL-thumb.png" loading="lazy" decoding="async" alt="Multimodal deep learning model for indeterminate thyroid nodules">
           </a>
           <div>
             <h3><a href="https://pubmed.ncbi.nlm.nih.gov/40256961/">Combining Ultrasound Imaging and Molecular Testing in a Multimodal Deep Learning Model for Risk Stratification of Indeterminate Thyroid Nodules</a></h3>
@@ -599,7 +603,7 @@
           <summary><span class="when-closed">Three more papers</span><span class="when-open">Show fewer papers</span></summary>
           <article class="paper" id="arsenic-multiomics">
             <a class="thumb" href="assets/images/parafrac2.png" aria-label="Enlarge figure. Coupled matrix factorization schematic integrating RRBS, RNA-seq, and metabolomics data">
-              <img src="assets/images/parafrac2.png" loading="lazy" decoding="async" alt="Coupled matrix factorization schematic integrating RRBS, RNA-seq, and metabolomics data">
+              <img src="assets/images/parafrac2-thumb.png" loading="lazy" decoding="async" alt="Coupled matrix factorization schematic integrating RRBS, RNA-seq, and metabolomics data">
             </a>
             <div>
               <h3><a href="https://arxiv.org/abs/2510.19294">Integrative Analysis of Epigenetic, Transcriptomic, and Metabolomic Responses to Arsenic Exposure Using Coupled Matrix Factorization</a></h3>
@@ -615,7 +619,7 @@
 
           <article class="paper" id="human-extregs">
             <a class="thumb" href="assets/images/exTregs.png" aria-label="Enlarge figure. Identification of human exTreg cells as CD16+CD56+ cytotoxic CD4+ T cells">
-              <img src="assets/images/exTregs.png" loading="lazy" decoding="async" alt="Identification of human exTreg cells as CD16+CD56+ cytotoxic CD4+ T cells">
+              <img src="assets/images/exTregs-thumb.png" loading="lazy" decoding="async" alt="Identification of human exTreg cells as CD16+CD56+ cytotoxic CD4+ T cells">
             </a>
             <div>
               <h3><a href="https://www.nature.com/articles/s41590-023-01589-9">Identification of human exTreg cells as CD16+CD56+ cytotoxic CD4+ T cells</a></h3>
@@ -629,7 +633,7 @@
 
           <article class="paper" id="blood-cite-seq">
             <a class="thumb" href="assets/images/CITEseq.png" aria-label="Enlarge figure. CITE-seq of human peripheral blood mononuclear cells">
-              <img src="assets/images/CITEseq.png" loading="lazy" decoding="async" alt="CITE-seq of human peripheral blood mononuclear cells">
+              <img src="assets/images/CITEseq-thumb.png" loading="lazy" decoding="async" alt="CITE-seq of human peripheral blood mononuclear cells">
             </a>
             <div>
               <h3><a href="https://bmcbiol.biomedcentral.com/articles/10.1186/s12915-022-01382-4">Combined protein and transcript single-cell RNA sequencing in human peripheral blood mononuclear cells</a></h3>
@@ -643,12 +647,20 @@
         </details>
       </section>
 
+      <section id="software" aria-labelledby="software-label">
+        <div class="section-title"><h2 id="software-label">Software</h2></div>
+        <dl class="pairs">
+          <dt>BioTool MCP</dt><dd>A <a href="https://github.com/sujitsilas/biotool-mcp">local server</a> that connects language models to tools for single-cell analysis, figures and PubMed searches.</dd>
+          <dt>tcrDiff</dt><dd>An <a href="https://github.com/sujitsilas/tcrDiff">R package</a> that tests for enriched T-cell receptor motifs in GLIPH2 output.</dd>
+        </dl>
+      </section>
+
       <section id="news" aria-labelledby="news-label">
         <div class="section-title"><h2 id="news-label">News</h2></div>
         <dl class="pairs dates">
           <dt>Sep 2026</dt><dd>Teaching assistant for <a href="https://catalog.registrar.ucla.edu/course/2026/LIFESCI30A">LS 30A, Mathematics for Life Scientists</a> at UCLA.</dd>
           <dt>Mar 2026</dt><dd>Advanced to PhD candidacy in Bioengineering at UCLA.</dd>
-          <dt>Mar 2026</dt><dd>Teaching assistant for <a href="https://aarmey.github.io/ml-for-bioe/">BIOE 175/275, Machine Learning and Data-Driven Modeling</a>.</dd>
+          <dt>Mar 2026</dt><dd>Lead teaching assistant for <a href="https://aarmey.github.io/ml-for-bioe/">BIOE 175/275, Machine Learning and Data-Driven Modeling</a>.</dd>
         </dl>
         <details>
           <summary><span class="when-closed">Earlier news</span><span class="when-open">Hide earlier news</span></summary>
@@ -660,10 +672,10 @@
             <dt>Jun 2024</dt><dd>Joined GRAIL as a computational biology and machine learning intern.</dd>
             <dt>Mar 2024</dt><dd>Presented at the UCLA Jonsson Comprehensive Cancer Center Annual All-Center Symposium.</dd>
             <dt>Feb 2024</dt><dd>Presented at the UCLA Bioengineering Conference.</dd>
-            <dt>Oct 2023</dt><dd>Started as a graduate student researcher at UCLA.</dd>
+            <dt>Sep 2023</dt><dd>Started as a graduate student researcher at UCLA.</dd>
             <dt>Sep 2023</dt><dd>Began my MS in Bioengineering at UCLA.</dd>
             <dt>Jul 2023</dt><dd>Finished my role at the La Jolla Institute for Immunology.</dd>
-            <dt>Jul 2021</dt><dd>Accepted a bioinformatics specialist position at the La Jolla Institute for Immunology.</dd>
+            <dt>Jun 2021</dt><dd>Joined the La Jolla Institute for Immunology as a bioinformatics specialist.</dd>
             <dt>Mar 2021</dt><dd>Graduated with honors in Biology from UC Riverside.</dd>
           </dl>
         </details>
