@@ -353,7 +353,7 @@
       body {
         background: var(--page);
         color: var(--ink);
-        font: 16px/1.56 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font: 1rem/1.56 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         max-width: 61rem;
         margin: auto;
         padding: 3rem 3rem 2rem;
@@ -365,14 +365,16 @@
       h2 { font-size: 1.47rem; font-weight: 650; letter-spacing: -.026em; }
       h3 { font-size: 1.07rem; font-weight: 620; line-height: 1.36; letter-spacing: -.008em; }
       a, summary { color: var(--link); text-decoration: none; text-underline-offset: .17em; }
+      .bio a, .pairs dd a { text-decoration: underline; text-decoration-thickness: 1px; }
       a:hover, summary:hover { text-decoration: underline; }
+      .bio a:hover, .pairs dd a:hover { text-decoration-thickness: 2px; }
       button, summary { cursor: pointer; }
       a:focus-visible, button:focus-visible, summary:focus-visible {
         outline: 2px solid var(--link);
         outline-offset: 4px;
         border-radius: 2px;
       }
-      .skip:not(:focus) {
+      .skip:not(:focus), .visually-hidden {
         position: absolute; width: 1px; height: 1px; overflow: hidden;
         clip-path: inset(50%); white-space: nowrap;
       }
@@ -383,6 +385,7 @@
       .masthead, .section-title, footer { justify-content: space-between; gap: 1rem; }
       .masthead { flex-wrap: wrap; }
       .jump { gap: 1.33rem; font-size: .91rem; }
+      .jump a, .profiles a, .resources a, .section-title > a, footer a { padding-block: .14rem; }
       .jump a { color: var(--muted); }
       .jump a:hover { color: var(--link); }
       .icon {
@@ -409,7 +412,7 @@
       .profiles { margin-top: 1.08rem; flex-wrap: wrap; gap: .3rem 0; font-size: .94rem; }
       .profiles a { font-weight: 510; }
       .profiles a + a::before {
-        display: inline-block; content: "·"; color: var(--muted); margin-inline: .76rem;
+        display: inline-block; content: "·"; content: "·" / ""; color: var(--muted); margin-inline: .76rem;
       }
       section { margin-top: 2.4rem; scroll-margin-top: .25rem; }
       .section-title { border-bottom: 1px solid var(--line); padding-bottom: .62rem; }
@@ -434,8 +437,8 @@
       .resources { display:flex; gap:1rem; flex-wrap:wrap; font-size:.89rem; margin-top:.35rem; font-weight: 510; }
       summary { display: flex; align-items: center; gap: .56rem; list-style: none; width: fit-content; font-size: .94rem; padding-top: .85rem; }
       summary::-webkit-details-marker { display: none; }
-      summary::before { content: "+"; width: 1ch; font: 1.1rem/1 ui-monospace,monospace; }
-      details[open] > summary::before { content: "−"; }
+      summary::before { content: "+"; content: "+" / ""; width: 1ch; font: 1.1rem/1 ui-monospace,monospace; }
+      details[open] > summary::before { content: "−"; content: "−" / ""; }
       .when-open, details[open] > summary .when-closed { display: none; }
       details[open] > summary .when-open { display: inline; }
       .pairs { display: grid; grid-template-columns: 10rem minmax(0,1fr); gap:.8rem 1.35rem; margin-top: 1.1rem; }
@@ -467,7 +470,7 @@
         .intro { margin-top: .9rem; display: block; }
         .portrait { position: absolute; width:4.8rem; top:0; right:0; }
         .masthead { display: flex; flex-direction: column; gap: .2rem; align-items: flex-start; justify-content: center; }
-        .jump { width: 100%; gap: 1rem; font-size: .87rem; }
+        .jump { width: 100%; flex-wrap: wrap; gap: .1rem 1rem; font-size: .87rem; }
         #theme { padding: .4rem; margin: -.4rem 0; }
         h1 { font-size: clamp(1.25rem, 6.45vw, 1.78rem); line-height: 1.15; }
         .masthead { gap: .65rem; }
@@ -493,17 +496,14 @@
       @media (min-width: 666px) {
         .show-figure { display:none; }
       }
-      @media (max-width:429px) {
-        .jump a[href="#software"] { display: none; }
-      }
-      @media (max-width:379px) {
-        .jump a[href="#interests"] { display: none; }
+      @media (max-width:460px) {
+        .jump { max-width: 15rem; }
       }
       @media (max-width:365px) {
         body { padding:1.25rem 1rem; }
         .portrait { width: 4rem; }
         .masthead { min-height:4rem; padding-right:4.1rem; }
-        .jump { gap: .56rem; }
+        .jump { gap: .1rem .8rem; }
         .section-title > a { font-size:.82rem; }
       }
     </style>
@@ -537,7 +537,7 @@
       </div>
       <nav class="profiles" aria-label="Contact and profiles">
         <a href="mailto:sujitsilas@ucla.edu">Email</a>
-        <a href="assets/Sujit_Complete_CV.pdf" type="application/pdf" aria-label="Curriculum vitae (PDF)">CV</a>
+        <a href="assets/Sujit_Complete_CV.pdf" type="application/pdf" aria-label="CV (PDF)">CV</a>
         <a href="https://scholar.google.com/citations?user=Kzco-lsAAAAJ&amp;hl=en" rel="me">Google Scholar</a>
         <a href="https://orcid.org/0000-0002-2538-4691" rel="me">ORCID</a>
         <a href="https://github.com/sujitsilas" rel="me">GitHub</a>
@@ -553,94 +553,94 @@
         </div>
 
         <article class="paper" id="olfr2-macrophages">
-          <a class="thumb" href="assets/images/olfr2.png" aria-label="Enlarge figure. Single-cell analysis of Olfr2-positive macrophages in atherosclerosis">
-            <img src="assets/images/olfr2-thumb.png" loading="lazy" decoding="async" alt="Single-cell analysis of Olfr2-positive macrophages in atherosclerosis">
+          <a class="thumb" href="assets/images/olfr2.png" aria-label="Enlarge figure. Single-cell analysis of Olfr2-positive macrophages in atherosclerosis" data-caption="Single-cell analysis of Olfr2-positive macrophages in atherosclerosis">
+            <img src="assets/images/olfr2-thumb.png" loading="lazy" decoding="async" alt="Five-panel figure. UMAP plots, a dot plot, enrichment curves and heatmaps compare gene signatures of Olfr2-positive and Olfr2-negative macrophages across plaque immune cells. The Olfr2-positive signature is enriched in Trem2-Gpnmb foamy macrophages, MacAir cells and monocytes, and depleted in both TLF macrophage groups.">
           </a>
           <div>
             <h3><a href="https://pubmed.ncbi.nlm.nih.gov/39229899/">Olfr2-positive macrophages originate from monocytes, proliferate in situ and present a pro-inflammatory foamy-like phenotype</a></h3>
             <p class="cite"><strong>Sujit Silas Armstrong Suthahar</strong> et al. · <em>Cardiovascular Research</em>, 2024</p>
             <p class="finding">We traced a subset of inflammatory macrophages in mouse plaques to circulating monocytes. In human plaques, we found a similar gene expression pattern in foamy macrophages and monocytes.</p>
             <div class="resources">
-              <a href="https://doi.org/10.1093/cvr/cvae153">Journal</a>
-              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12098008/">Full text</a>
-              <a class="show-figure" href="assets/images/olfr2.png">Figure</a>
+              <a href="https://doi.org/10.1093/cvr/cvae153" aria-label="Journal: Olfr2-positive macrophages">Journal</a>
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12098008/" aria-label="Full text: Olfr2-positive macrophages">Full text</a>
+              <a class="show-figure" href="assets/images/olfr2.png" aria-label="Figure: Olfr2-positive macrophages">Figure</a>
             </div>
           </div>
         </article>
 
         <article class="paper" id="apob-t-cells">
-          <a class="thumb" href="assets/images/TCR.png" aria-label="Enlarge figure. Apolipoprotein B-reactive CDR3 motif analysis of memory CD4+ T cells">
-            <img src="assets/images/TCR-thumb.png" loading="lazy" decoding="async" alt="Apolipoprotein B-reactive CDR3 motif analysis of memory CD4+ T cells">
+          <a class="thumb" href="assets/images/TCR.png" aria-label="Enlarge figure. Apolipoprotein B-reactive CDR3 motif analysis of memory CD4+ T cells" data-caption="Apolipoprotein B-reactive CDR3 motif analysis of memory CD4+ T cells">
+            <img src="assets/images/TCR-thumb.png" loading="lazy" decoding="async" alt="Three-panel figure. A diagram follows blood cells from six donors through stimulation with apolipoprotein B peptides, sorting of reactive and non-reactive CD4+ T cells, and receptor sequencing. Grids compare six peptides with each donor’s HLA types. Flow cytometry plots compare unstimulated and stimulated cells.">
           </a>
           <div>
             <h3><a href="https://pubmed.ncbi.nlm.nih.gov/38571941/">Identification of apolipoprotein B–reactive CDR3 motifs allows tracking of atherosclerosis-related memory CD4+ T cells in multiple donors</a></h3>
             <p class="cite">Payel Roy<sup>†</sup>, <strong>Sujit Silas Armstrong Suthahar</strong><sup>†</sup>, Jeffrey Makings and Klaus Ley · <em>Frontiers in Immunology</em>, 2024 · <sup>†</sup>Equal contribution</p>
             <p class="finding">We found six receptor motifs associated with apolipoprotein B reactivity in memory T cells from at least five of six donors.</p>
             <div class="resources">
-              <a href="https://doi.org/10.3389/fimmu.2024.1302031">Journal</a>
-              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10988780/">Full text</a>
-              <a class="show-figure" href="assets/images/TCR.png">Figure</a>
+              <a href="https://doi.org/10.3389/fimmu.2024.1302031" aria-label="Journal: apolipoprotein B–reactive T cells">Journal</a>
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10988780/" aria-label="Full text: apolipoprotein B–reactive T cells">Full text</a>
+              <a class="show-figure" href="assets/images/TCR.png" aria-label="Figure: apolipoprotein B–reactive T cells">Figure</a>
             </div>
           </div>
         </article>
 
         <article class="paper" id="thyroid-nodules">
-          <a class="thumb" href="assets/images/thyroidDL.png" aria-label="Enlarge figure. Multimodal deep learning model for indeterminate thyroid nodules">
-            <img src="assets/images/thyroidDL-thumb.png" loading="lazy" decoding="async" alt="Multimodal deep learning model for indeterminate thyroid nodules">
+          <a class="thumb" href="assets/images/thyroidDL.png" aria-label="Enlarge figure. Multimodal deep learning model for indeterminate thyroid nodules" data-caption="Multimodal deep learning model for indeterminate thyroid nodules">
+            <img src="assets/images/thyroidDL-thumb.png" loading="lazy" decoding="async" alt="Model diagram. Ultrasound images pass through a pretrained ResNet101 to form a set of image features. An attention module weights the features, molecular test results are added, and a multi-layer perceptron predicts the surgical outcome.">
           </a>
           <div>
             <h3><a href="https://pubmed.ncbi.nlm.nih.gov/40256961/">Combining Ultrasound Imaging and Molecular Testing in a Multimodal Deep Learning Model for Risk Stratification of Indeterminate Thyroid Nodules</a></h3>
             <p class="cite">Shreeram Athreya, Andrew Melehy, <strong>Sujit Silas Armstrong Suthahar</strong> et al. · <em>Thyroid</em>, 2025</p>
             <p class="finding">In a retrospective study of 333 patients, our model achieved an AUROC of 0.831 versus 0.728 for the clinical baseline. Both had 94.6% sensitivity.</p>
             <div class="resources">
-              <a href="https://doi.org/10.1089/thy.2024.0584">Journal</a>
-              <a href="https://arxiv.org/abs/2409.19171">Preprint</a>
-              <a class="show-figure" href="assets/images/thyroidDL.png">Figure</a>
+              <a href="https://doi.org/10.1089/thy.2024.0584" aria-label="Journal: thyroid nodules">Journal</a>
+              <a href="https://arxiv.org/abs/2409.19171" aria-label="Preprint: thyroid nodules">Preprint</a>
+              <a class="show-figure" href="assets/images/thyroidDL.png" aria-label="Figure: thyroid nodules">Figure</a>
             </div>
           </div>
         </article>
         <details>
           <summary><span class="when-closed">Three more papers</span><span class="when-open">Show fewer papers</span></summary>
           <article class="paper" id="arsenic-multiomics">
-            <a class="thumb" href="assets/images/parafrac2.png" aria-label="Enlarge figure. Coupled matrix factorization schematic integrating RRBS, RNA-seq, and metabolomics data">
-              <img src="assets/images/parafrac2-thumb.png" loading="lazy" decoding="async" alt="Coupled matrix factorization schematic integrating RRBS, RNA-seq, and metabolomics data">
+            <a class="thumb" href="assets/images/parafrac2.png" aria-label="Enlarge figure. Coupled matrix factorization of RRBS, RNA-seq, and metabolomics data" data-caption="Coupled matrix factorization of RRBS, RNA-seq, and metabolomics data">
+              <img src="assets/images/parafrac2-thumb.png" loading="lazy" decoding="async" alt="Four-panel figure. Line plots show model fit for 2 to 9 components. Box plots show Atp6-ps, Hspa8 and Txnip expression in two mouse cell types at 0 and 1 micromolar arsenic. A line chart shows component 2 falling and component 3 rising in exposed stem cell samples. Bar charts rank the metabolites, genes and chromatin regions in component 3.">
             </a>
             <div>
               <h3><a href="https://arxiv.org/abs/2510.19294">Integrative Analysis of Epigenetic, Transcriptomic, and Metabolomic Responses to Arsenic Exposure Using Coupled Matrix Factorization</a></h3>
               <p class="cite"><strong>Sujit Silas Armstrong Suthahar</strong> and Patrick Allard · <em>arXiv preprint</em>, 2025</p>
               <p class="finding">I used coupled matrix factorization to find patterns across DNA methylation, gene expression, and metabolite levels in mouse cells exposed to arsenic.</p>
               <div class="resources">
-                <a href="https://arxiv.org/pdf/2510.19294">Preprint</a>
-                <a href="https://github.com/sujitsilas/cmf-multiomic-analysis">Code</a>
-                <a class="show-figure" href="assets/images/parafrac2.png">Figure</a>
+                <a href="https://arxiv.org/pdf/2510.19294" aria-label="Preprint: arsenic exposure">Preprint</a>
+                <a href="https://github.com/sujitsilas/cmf-multiomic-analysis" aria-label="Code: arsenic exposure">Code</a>
+                <a class="show-figure" href="assets/images/parafrac2.png" aria-label="Figure: arsenic exposure">Figure</a>
               </div>
             </div>
           </article>
 
           <article class="paper" id="human-extregs">
-            <a class="thumb" href="assets/images/exTregs.png" aria-label="Enlarge figure. Identification of human exTreg cells as CD16+CD56+ cytotoxic CD4+ T cells">
-              <img src="assets/images/exTregs-thumb.png" loading="lazy" decoding="async" alt="Identification of human exTreg cells as CD16+CD56+ cytotoxic CD4+ T cells">
+            <a class="thumb" href="assets/images/exTregs.png" aria-label="Enlarge figure. Identification of human exTreg cells as CD16+CD56+ cytotoxic CD4+ T cells" data-caption="Identification of human exTreg cells as CD16+CD56+ cytotoxic CD4+ T cells">
+              <img src="assets/images/exTregs-thumb.png" loading="lazy" decoding="async" alt="Five-panel figure. Dot plots, UMAP plots and scatter plots show that CST7, NKG7, GZMA, PRF1, TBX21 and CCL4 are expressed in more cells of the cytotoxic effector memory cluster than of the regulatory T cell cluster. The surface markers CD127, CD16 and CD56 are highlighted.">
             </a>
             <div>
               <h3><a href="https://www.nature.com/articles/s41590-023-01589-9">Identification of human exTreg cells as CD16+CD56+ cytotoxic CD4+ T cells</a></h3>
               <p class="cite">Antoine Freuchet, Payel Roy, <strong>Sujit Silas Armstrong Suthahar</strong> et al. · <em>Nature Immunology</em>, 2023</p>
               <p class="finding">We characterized a population of human regulatory T cells that had acquired the ability to kill other cells.</p>
               <div class="resources">
-                <a class="show-figure" href="assets/images/exTregs.png">Figure</a>
+                <a class="show-figure" href="assets/images/exTregs.png" aria-label="Figure: human exTreg cells">Figure</a>
               </div>
             </div>
           </article>
 
           <article class="paper" id="blood-cite-seq">
-            <a class="thumb" href="assets/images/CITEseq.png" aria-label="Enlarge figure. CITE-seq of human peripheral blood mononuclear cells">
-              <img src="assets/images/CITEseq-thumb.png" loading="lazy" decoding="async" alt="CITE-seq of human peripheral blood mononuclear cells">
+            <a class="thumb" href="assets/images/CITEseq.png" aria-label="Enlarge figure. CITE-seq of human peripheral blood mononuclear cells" data-caption="CITE-seq of human peripheral blood mononuclear cells">
+              <img src="assets/images/CITEseq-thumb.png" loading="lazy" decoding="async" alt="Ridge plots show levels of eight surface proteins across seven immune cell types, with a cutoff line for each protein. A UMAP plot below separates the same cell types: B cells, CD4+ and CD8+ T cells, three monocyte types and NK cells.">
             </a>
             <div>
               <h3><a href="https://bmcbiol.biomedcentral.com/articles/10.1186/s12915-022-01382-4">Combined protein and transcript single-cell RNA sequencing in human peripheral blood mononuclear cells</a></h3>
               <p class="cite">Jenifer Vallejo, Ryosuke Saigusa, Rishab Gulati, <strong>Sujit Silas Armstrong Suthahar</strong> et al. · <em>BMC Biology</em>, 2022</p>
               <p class="finding">Our team combined cell-surface protein and RNA measurements to distinguish 50 immune cell subsets in blood from 31 participants.</p>
               <div class="resources">
-                <a class="show-figure" href="assets/images/CITEseq.png">Figure</a>
+                <a class="show-figure" href="assets/images/CITEseq.png" aria-label="Figure: blood cell CITE-seq">Figure</a>
               </div>
             </div>
           </article>
@@ -713,9 +713,9 @@
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
 
-    <dialog id="figure" aria-labelledby="caption">
+    <dialog id="figure" aria-label="Figure">
       <div class="caption">
-        <a id="caption" target="_blank" rel="noopener"></a>
+        <a id="caption" target="_blank" rel="noopener"><span></span> <span aria-hidden="true">↗</span><span class="visually-hidden">(opens in a new tab)</span></a>
         <form method="dialog">
           <button class="icon" aria-label="Close figure" autofocus>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
@@ -748,9 +748,11 @@
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             const thumbnail = link.closest('article').querySelector('img');
+            const title = link.closest('article').querySelector('.thumb').dataset.caption;
             large.src = link.href;
             large.alt = thumbnail.alt;
-            caption.textContent = thumbnail.alt + ' ↗';
+            caption.firstElementChild.textContent = title;
+            viewer.setAttribute('aria-label', 'Figure: ' + title);
             caption.href = link.href;
             viewer.showModal();
           });
